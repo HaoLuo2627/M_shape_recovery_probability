@@ -39,6 +39,10 @@ xlabel('\lambda', "FontName", "Times New Roman", "FontSize", 13);
 ylabel('a', "FontName", "Times New Roman", "FontSize", 13);
 zlabel('R(\infty)', "FontName", "Times New Roman", "FontSize", 13);
 shading interp;  % 平滑颜色
+cb = colorbar;
+cb.Label.String = 'R(\infty)';
+cb.Label.FontName = "Times New Roman";
+cb.Label.FontSize = 13;
 
 % --- 求色温图二阶连续与一阶不连续区域的分界线 --- 
 [Max_R_diff, Index_R_diff] = max(diff(R_data, 1, 2), [], 2)
@@ -50,7 +54,7 @@ partition_idx_second = find(Max_R_diff > threshold, 1, 'last')
 if ~isempty(partition_idx_first) || ~isempty(partition_idx_second)
     % 如果只有一条区域分界线
     if (partition_idx_first == partition_idx_second) || (partition_idx_first == 1)
-        A_a_part = A_a_array(partition_idx_second);
+        A_a_part = a_array(partition_idx_second);
         disp(['Region partition a = ', num2str(A_a_part), ...
               ',  index = ', num2str(partition_idx_second)]);
         lambda_part = lambda_vec(Index_R_diff(partition_idx_second)+1);  % 把 lambda 维度差分减掉的1个数加回来
@@ -73,7 +77,7 @@ if ~isempty(partition_idx_first) || ~isempty(partition_idx_second)
     % 如果有两条区域分界线
     else
         % 求解并画出区域I和II的分界线
-        A_a_part_first = A_a_array(partition_idx_first);
+        A_a_part_first = a_array(partition_idx_first);
         disp(['Region I and II partition a = ', num2str(A_a_part_first), ...
               ',  index = ', num2str(partition_idx_first)]);
         lambda_part_first = lambda_vec(Index_R_diff(partition_idx_first)+1);  % 把 lambda 维度差分减掉的1个数加回来
@@ -95,7 +99,7 @@ if ~isempty(partition_idx_first) || ~isempty(partition_idx_second)
             "EdgeColor", "none", "LineStyle", "none")
         
         % 求解并画出区域II和III的分界线
-        A_a_part_second = A_a_array(partition_idx_second);
+        A_a_part_second = a_array(partition_idx_second);
         disp(['Region II and III partition a = ', num2str(A_a_part_second), ...
               ',  index = ', num2str(partition_idx_second)]);
         lambda_part_second = lambda_vec(Index_R_diff(partition_idx_second)+1);  % 把 lambda 维度差分减掉的1个数加回来

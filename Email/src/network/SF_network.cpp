@@ -8,28 +8,58 @@
 #include "total.h"
 #include "network/SF_network.h"
 #include "network/network_basic_ops.h"
+#include <cmath>
+#include <limits>
 #include <stdexcept>
 #include <unordered_set>
 
 void degree_Seq(Node SF[], double lambda, int SF_NETWORK_SIZE)
 {
-	int K;
+	const int K = 100;
+	const double target_mean_degree = 10.0;
 	int i,j;
-	int u;
-	double h;
-	double zeta=0;   //
+	double zeta=0.0;
 	double rd;
-	double rd_1;
-    double mean_k=0;
+	double mean_k=0.0;
     int max_index = 0;
-    K=100;
     vector<double> seqence(K+1, 0.0);
     vector<double> CDD(K+1, 0.0);
     vector<int> degree_distribution(SF_NETWORK_SIZE+1, 0);
-    int min_degree = 4;
     int degree_sum = 0;
 
+	if (lambda <= 0.0){
+		throw std::invalid_argument("SF degree exponent must be positive");
+	}
+
+	// Use the final integer degrees directly.  The previous implementation
+	// sampled from [4, K] and then multiplied every sampled degree by
+	// 10 / mean_k.  Since mean_k depends on lambda, that changed the final
+	// support with lambda (e.g. lambda=4 could reach about 187 while
+	// lambda=2 could reach only about 82), so the resulting distributions
+	// were not comparable power laws.
+	//
+	// Keep K fixed and select an integer lower cutoff whose truncated
+	// power-law mean is closest to the intended mean degree of 10.
+	int min_degree = 1;
+	double best_mean_difference = std::numeric_limits<double>::infinity();
+	for (int candidate_min_degree=1; candidate_min_degree<=K; candidate_min_degree++){
+		double candidate_zeta = 0.0;
+		double candidate_mean = 0.0;
+		for (int degree=candidate_min_degree; degree<=K; degree++){
+			const double weight = pow((double)degree, -lambda);
+			candidate_zeta += weight;
+			candidate_mean += degree * weight;
+		}
+		candidate_mean /= candidate_zeta;
+		const double mean_difference = fabs(candidate_mean - target_mean_degree);
+		if (mean_difference < best_mean_difference){
+			min_degree = candidate_min_degree;
+			best_mean_difference = mean_difference;
+		}
+	}
+
 	printf("K=%d\n",K);
+	printf("min_degree=%d\n", min_degree);
 
 	for(i=min_degree; i<=K; i++)
 	{//i=3
@@ -82,17 +112,7 @@ void degree_Seq(Node SF[], double lambda, int SF_NETWORK_SIZE)
 				break;
 			}
 		}
-		h=(((double)sampled_degree)/((double)mean_k))*((double)10);
-		u=(int)h;
-		rd_1=(double)rand()/((double)RAND_MAX + 1.0);
-		if(rd_1<h-u)
-		{
-			SF[i].degree=u+1;
-		}
-		else
-		{
-			SF[i].degree=u;
-		}
+		SF[i].degree=sampled_degree;
 		if (max_index<SF[i].degree){
 			max_index = SF[i].degree;
 		}

@@ -39,6 +39,10 @@ xlabel('\lambda', "FontName", "Times New Roman", "FontSize", 13);
 ylabel('c', "FontName", "Times New Roman", "FontSize", 13);
 zlabel('R(\infty)', "FontName", "Times New Roman", "FontSize", 13);
 shading interp;  % 平滑颜色
+cb = colorbar;
+cb.Label.String = 'R(\infty)';
+cb.Label.FontName = "Times New Roman";
+cb.Label.FontSize = 13;
 
 % --- 求色温图二阶连续与一阶不连续区域的分界线 --- 
 [Max_R_diff, Index_R_diff] = max(diff(R_data, 1, 2), [], 2)

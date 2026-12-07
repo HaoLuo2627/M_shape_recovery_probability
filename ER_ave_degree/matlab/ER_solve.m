@@ -15,13 +15,16 @@ network_size = 10000;
 rho_0 = seed_count / network_size;
 lambda_A_array=0.01:0.01:1;
 
-A_a = 0.2;
-A_c = 0.01;
-B_a = A_a;
-B_c = A_c;
+A_a = 0.5;
+A_c = 0.8;
+B_a = 0.8;
+B_c = 1;
+% B_a = A_a;
+% B_c = A_c;
 disp(['A_a = ' num2str(A_a) ', A_c = ' num2str(A_c) ', B_a = ' num2str(B_a) ', B_c = ' num2str(B_c)]);
 
-for ave_degree = 5:5:20
+% for ave_degree = 5:5:20
+for ave_degree = 5
     if ave_degree == 10
         continue;
     end

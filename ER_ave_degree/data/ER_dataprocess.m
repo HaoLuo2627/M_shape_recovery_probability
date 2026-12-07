@@ -4,14 +4,19 @@ close all;
 networksize = 10000;
 seed_count = 10;
 
-A_a = 0.2;
+% A_a = 0.2;
+% A_c = 0.01;
+% B_a = A_a;
+% B_c = A_c;
+A_a = 0.5;
 A_c = 0.01;
-B_a = A_a;
-B_c = A_c;
+B_a = 0.8;
+B_c = 1;
 disp(['A_a = ' num2str(A_a) ', A_c = ' num2str(A_c) ', B_a = ' num2str(B_a) ', B_c = ' num2str(B_c)]);
 
 
-for ave_degree = 5:5:20
+% for ave_degree = 5:5:20
+for ave_degree = 5
     try
         disp(['average degree is ' num2str(ave_degree, '%.2f')]);
 

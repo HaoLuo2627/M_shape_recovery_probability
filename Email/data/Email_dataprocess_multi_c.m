@@ -13,12 +13,14 @@ once_range = 101;
 times = 1001;
 color_array = {'c', 'b', 'r', 'g', 'm', 'k'};
 marker_array = {'-', 'o', '^', 's', 'p', '+', '*', 'x', 'd', 'v', '>', '<', 'h'};
+linestyle_array = {':', '-', '--', '-.'};
 
 for index = 1:length(A_c_array)
     A_c = A_c_array(index);
     B_c = A_c;
     color = color_array{mod(index, length(color_array))+1};
     marker = marker_array{mod(index, length(marker_array))+1};
+    linestyle = linestyle_array{mod(index, length(linestyle_array))+1};
 
     baseDir = sprintf('A_a_%.2f_A_c_%.2f_B_a_%.2f_B_c_%.2f', A_a, A_c, B_a, B_c);
     A_R_data = load(fullfile(baseDir, sprintf('Email_Final_R_A_A_a_%.2f_A_c_%.2f_B_a_%.2f_B_c_%.2f_seed_%d.txt', A_a, A_c, B_a, B_c, seed_count)), '-ascii');
@@ -38,7 +40,7 @@ for index = 1:length(A_c_array)
     subplot(2,1,1)
     errorbar(0:0.01:1,mean_A,square_variance, [marker color], 'DisplayName', ['c=', num2str(A_c, '%.2f')]);
     hold on
-    plot(0:0.01:1, theoretical_data(:,2), ['-' color], 'HandleVisibility','off');
+    plot(0:0.01:1, theoretical_data(:,2), [linestyle color], 'HandleVisibility','off');
     hold on
     xlabel('\lambda', "FontName", "Times New Roman", "FontSize", 13)
     ylabel('R(\infty)', "FontName", "Times New Roman", "FontSize", 13)
@@ -47,7 +49,7 @@ for index = 1:length(A_c_array)
     legend('Location', 'best', "FontName", "Times New Roman", "FontSize", 13)
 
     subplot(2,1,2)
-    plot(0:0.01:1, X_A, ['-' color], 'DisplayName', ['c=', num2str(A_c, '%.2f')]);
+    plot(0:0.01:1, X_A, [linestyle color], 'DisplayName', ['c=', num2str(A_c, '%.2f')]);
     xlabel('\lambda', "FontName", "Times New Roman", "FontSize", 13)
     ylabel('\chi', "FontName", "Times New Roman", "FontSize", 13)
     legend('Location', 'best', "FontName", "Times New Roman", "FontSize", 13)
