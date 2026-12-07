@@ -8,7 +8,6 @@
 .settings/
 old_or_backup/
 师兄数据/
-*.txt
 *.zip
 *.rar
 *copy*
@@ -16,15 +15,9 @@ old_or_backup/
 *.exe
 *.dll
 *.asv
-A_alpha_*_A_beta_*_B_alpha_*_B_beta_*/*
 .agents/
 .github/
 .vscode/
-*.jpg
-*.png
-*.fig
-*.pdf
-*.eps
 *.tiff
 logs/
 function_plots/
